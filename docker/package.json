@@ -1,0 +1,11 @@
+{
+  "name": "artex-adb-rea",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Host-side REA + ADB MCP server exposed to ARTEX as a remote MCP endpoint.",
+  "license": "MIT",
+  "dependencies": {
+    "rea-agents": "6.8.0",
+    "supergateway": "4.4.0"
+  }
+}

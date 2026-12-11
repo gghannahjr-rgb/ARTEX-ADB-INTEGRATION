@@ -1,0 +1,85 @@
+{
+  "_comment": "Automated SDK/tool manifest for ARTEX-ADB-Integration. The fetch-sdk scripts read this. Toggle 'enabled', bump versions/build numbers here in one place. 'platform-tools' (adb) is the only one on by default; cmdline-tools + sdkmanager reach the ENTIRE Android SDK catalog, so almost anything else you might ever need is one flag away.",
+  "install_dir": "sdk",
+  "cache_dir": ".sdk-cache",
+  "tools": {
+    "platform-tools": {
+      "enabled": true,
+      "type": "google-sdk-zip",
+      "description": "adb + fastboot (REQUIRED for all on-device work)",
+      "strip_top_dir": false,
+      "bin_subdir": "platform-tools",
+      "verify_cmd": "adb --version",
+      "url": {
+        "linux":   "https://dl.google.com/android/repository/platform-tools-latest-linux.zip",
+        "darwin":  "https://dl.google.com/android/repository/platform-tools-latest-darwin.zip",
+        "windows": "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
+      }
+    },
+    "cmdline-tools": {
+      "enabled": false,
+      "type": "google-sdk-zip",
+      "description": "Android commandline-tools -> sdkmanager. Unlocks build-tools, platforms, emulator, system-images, NDK, etc.",
+      "build": "11076708",
+      "strip_top_dir": false,
+      "bin_subdir": "cmdline-tools/bin",
+      "url": {
+        "linux":   "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip",
+        "darwin":  "https://dl.google.com/android/repository/commandlinetools-mac-11076708_latest.zip",
+        "windows": "https://dl.google.com/android/repository/commandlinetools-win-11076708_latest.zip"
+      }
+    },
+    "sdk-packages": {
+      "enabled": false,
+      "type": "sdkmanager",
+      "description": "SDK packages installed through sdkmanager (needs cmdline-tools enabled). Add any package id you need.",
+      "packages": [
+        "platform-tools",
+        "build-tools;34.0.0",
+        "platforms;android-34"
+      ]
+    },
+    "frida-tools": {
+      "enabled": false,
+      "type": "pip",
+      "description": "Host-side Frida CLI (frida, frida-ps, frida-trace). Dynamic instrumentation of apps on a device you control.",
+      "packages": ["frida-tools"]
+    },
+    "frida-server": {
+      "enabled": false,
+      "type": "github-release-note",
+      "description": "frida-server binary pushed to a rooted/engineering test device. ABI depends on the connected device, so it is resolved at push time, not here.",
+      "repo": "frida/frida",
+      "version": "16.5.9",
+      "asset_template": "frida-server-{version}-android-{abi}.xz"
+    },
+    "apktool": {
+      "enabled": false,
+      "type": "github-release-asset",
+      "description": "apktool — decode/rebuild APK resources and smali.",
+      "repo": "iBotPeaches/Apktool",
+      "version": "2.9.3",
+      "asset": "apktool_2.9.3.jar",
+      "bin_subdir": "apktool"
+    },
+    "jadx": {
+      "enabled": false,
+      "type": "github-release-asset",
+      "description": "jadx — standalone DEX-to-Java decompiler (REA already bundles JADX; enable only if you want the CLI too).",
+      "repo": "skylot/jadx",
+      "version": "1.5.0",
+      "asset": "jadx-1.5.0.zip",
+      "bin_subdir": "jadx"
+    },
+    "scrcpy": {
+      "enabled": false,
+      "type": "github-release-asset",
+      "description": "scrcpy — mirror/control the device screen for manual verification (Windows build; Linux installs via package manager).",
+      "repo": "Genymobile/scrcpy",
+      "version": "2.7",
+      "asset": "scrcpy-win64-v2.7.zip",
+      "bin_subdir": "scrcpy",
+      "os_only": ["windows"]
+    }
+  }
+}

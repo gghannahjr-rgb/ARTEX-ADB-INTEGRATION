@@ -1,0 +1,7 @@
+# Runtime + downloaded SDK artifacts — never commit these.
+data/
+sdk/
+.sdk-cache/
+node_modules/
+*.log
+.env

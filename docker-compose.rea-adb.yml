@@ -1,0 +1,29 @@
+# ARTEX-ADB-Integration — run the REA + ADB MCP server as a container.
+# AUTHORIZED TESTING ONLY. See README.md.
+#
+#   docker compose -f docker-compose.rea-adb.yml up -d --build
+#
+# Device reachability (pick ONE; see README "Connect a device"):
+#   * Wireless ADB (adb connect) — works on Linux with host networking below.
+#   * USB ADB on a LINUX host    — uncomment the "devices" block.
+#   * Docker Desktop (Windows/macOS) cannot pass USB or use host networking the
+#     same way: use the host (no-Docker) option in README instead.
+
+services:
+  rea-adb:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: artex-rea-adb:local
+    container_name: artex-rea-adb
+    # Host networking lets adb reach a device on your LAN and lets ARTEX reach
+    # this server at http://127.0.0.1:8750/sse (Linux hosts).
+    network_mode: host
+    environment:
+      MCP_PORT: "8750"
+    volumes:
+      - ./data:/data
+    # USB ADB on a Linux host (Docker Desktop does NOT support this):
+    # devices:
+    #   - /dev/bus/usb:/dev/bus/usb
+    restart: unless-stopped

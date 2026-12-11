@@ -1,0 +1,11 @@
+{
+  "_comment": "Values to register in ARTEX > system settings > MCP management as a REMOTE MCP server, then bind to the agent/role that runs mobile tasks. This is NOT a runner sandbox profile.",
+  "name": "rea-adb",
+  "transport": "sse",
+  "url": "http://127.0.0.1:8750/sse",
+  "notes": [
+    "If ARTEX itself runs in Docker and this server runs on the host, use http://host.docker.internal:8750/sse instead of 127.0.0.1.",
+    "Streamable-HTTP alternative: set the container CMD/host flag to --outputTransport streamableHttp and use the URL http://<host>:8750/mcp with transport 'http'.",
+    "The tools then appear in ARTEX as mcp__rea-adb__<tool>. The bundled skill in skills/adb-dynamic expects the server name 'rea-adb' (field 'mcps'); rename both together if you change it."
+  ]
+}
